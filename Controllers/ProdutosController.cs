@@ -40,5 +40,30 @@ namespace WebApiProdutos.Controllers
             produtos.Add(novoProduto);
             return CreatedAtAction(nameof(Get), new { id = novoProduto.Id }, novoProduto);
         }
+        // PUT: api/produtos/{id}
+        [HttpPut("{id}")]
+        public IActionResult Put(int id, [FromBody] Produto produtoAtualizado)
+        {
+            var produtoExistente = produtos.FirstOrDefault(p => p.Id == id);
+            if (produtoExistente == null)
+                return NotFound();
+
+            // Atualiza os campos (exceto o Id)
+            produtoExistente.Nome = produtoAtualizado.Nome;
+            produtoExistente.Preco = produtoAtualizado.Preco;
+
+            return NoContent(); // 204 - Sucesso sem conteúdo
+        }
+        // DELETE: api/produtos/{id}
+        [HttpDelete("{id}")]
+        public IActionResult Delete(int id)
+        {
+            var produto = produtos.FirstOrDefault(p => p.Id == id);
+            if (produto == null)
+                return NotFound();
+
+            produtos.Remove(produto);
+            return NoContent(); // 204 - Sucesso sem conteúdo
+        }
     }
 }

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../WebApplicationClient/WebApplicationClient.csproj" Id="164241b2-7543-4c36-9f58-ebc158e9c535" />
   <Project Path="WebApiProdutos.csproj" />
 </Solution>
